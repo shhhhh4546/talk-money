@@ -1,0 +1,177 @@
+@import url("https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&display=swap");
+@import url("https://fonts.cdnfonts.com/css/opendyslexic");
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --font-sans: var(--font-app);
+}
+
+:root {
+  --radius: 0.875rem;
+  --font-app: "Nunito", system-ui, sans-serif;
+
+  /* Sage / cream light theme */
+  --background: oklch(0.985 0.012 95);             /* cream white #FAF9F6 */
+  --foreground: oklch(0.27 0.005 270);             /* soft charcoal #2D2D2D */
+  --card: oklch(0.995 0.008 95);
+  --card-foreground: oklch(0.27 0.005 270);
+  --popover: oklch(0.995 0.008 95);
+  --popover-foreground: oklch(0.27 0.005 270);
+  --primary: oklch(0.58 0.09 145);                 /* accent green #5B8C5A */
+  --primary-foreground: oklch(0.99 0.005 95);
+  --secondary: oklch(0.86 0.05 140);               /* sage green #A8C5A0 */
+  --secondary-foreground: oklch(0.27 0.005 270);
+  --muted: oklch(0.94 0.015 110);
+  --muted-foreground: oklch(0.48 0.01 270);
+  --accent: oklch(0.86 0.05 140);
+  --accent-foreground: oklch(0.27 0.005 270);
+  --destructive: oklch(0.62 0.17 25);              /* soft red #D9534F */
+  --destructive-foreground: oklch(0.99 0.005 95);
+  --warning: oklch(0.78 0.14 75);                  /* amber #E8A838 */
+  --warning-foreground: oklch(0.27 0.005 270);
+  --success: oklch(0.62 0.13 145);
+  --success-foreground: oklch(0.99 0.005 95);
+  --border: oklch(0.9 0.02 130);
+  --input: oklch(0.92 0.02 130);
+  --ring: oklch(0.58 0.09 145);
+}
+
+.dark {
+  --background: oklch(0.22 0.005 270);             /* dark charcoal #1E1E1E */
+  --foreground: oklch(0.93 0.005 95);              /* off-white #E8E8E8 */
+  --card: oklch(0.27 0.008 270);
+  --card-foreground: oklch(0.93 0.005 95);
+  --popover: oklch(0.27 0.008 270);
+  --popover-foreground: oklch(0.93 0.005 95);
+  --primary: oklch(0.65 0.08 145);                 /* muted sage */
+  --primary-foreground: oklch(0.15 0.005 270);
+  --secondary: oklch(0.38 0.04 145);
+  --secondary-foreground: oklch(0.93 0.005 95);
+  --muted: oklch(0.32 0.008 270);
+  --muted-foreground: oklch(0.7 0.01 270);
+  --accent: oklch(0.38 0.04 145);
+  --accent-foreground: oklch(0.93 0.005 95);
+  --destructive: oklch(0.6 0.14 25);
+  --destructive-foreground: oklch(0.95 0.005 95);
+  --warning: oklch(0.72 0.12 75);
+  --warning-foreground: oklch(0.18 0.005 270);
+  --success: oklch(0.6 0.1 145);
+  --success-foreground: oklch(0.15 0.005 270);
+  --border: oklch(0.35 0.008 270);
+  --input: oklch(0.32 0.008 270);
+  --ring: oklch(0.65 0.08 145);
+}
+
+.font-dyslexic {
+  --font-app: "OpenDyslexic", "Comic Sans MS", system-ui, sans-serif;
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html, body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-app);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  button {
+    font-family: var(--font-app);
+  }
+}
+
+@keyframes fade-in-up {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-fade-in-up {
+  animation: fade-in-up 0.35s ease-out;
+}
+@keyframes pop {
+  0% { transform: scale(0.6); opacity: 0; }
+  60% { transform: scale(1.15); opacity: 1; }
+  100% { transform: scale(1); }
+}
+.animate-pop { animation: pop 0.6s ease-out; }
+
+/* ===== Simpler UI mode (inspired by iOS Assistive Access) =====
+   Reduces cognitive load: bigger text, larger tap targets,
+   higher contrast, hides decorative/secondary content. */
+.simple {
+  font-size: 18px;
+}
+.simple body {
+  letter-spacing: 0.01em;
+}
+.simple h1 { font-size: 1.9rem !important; line-height: 1.15; }
+.simple h2 { font-size: 1.4rem !important; }
+.simple h3 { font-size: 1.2rem !important; }
+.simple .text-xs { font-size: 0.95rem !important; }
+.simple .text-sm { font-size: 1.05rem !important; }
+.simple .text-\[11px\] { font-size: 0.95rem !important; }
+
+/* Bigger tap targets */
+.simple button,
+.simple a[role="button"],
+.simple input,
+.simple select {
+  min-height: 56px;
+}
+.simple .min-h-\[48px\] { min-height: 60px !important; }
+.simple .min-h-\[56px\] { min-height: 68px !important; }
+.simple .h-11 { height: 3.25rem !important; }
+.simple .h-14 { height: 4.25rem !important; }
+
+/* Stronger borders + contrast */
+.simple {
+  --border: oklch(0.55 0.02 130);
+}
+.simple.dark {
+  --border: oklch(0.65 0.01 270);
+}
+.simple .border { border-width: 2px !important; }
+.simple .border-border { border-color: var(--border) !important; }
+
+/* Hide decorative / secondary content to reduce noise */
+.simple [data-simple-hide] { display: none !important; }
+
+/* Calmer animations */
+.simple .animate-fade-in-up { animation: none; }
+
+/* Bigger bottom tabs */
+.simple .simple-icon { height: 1.75rem; width: 1.75rem; }
+.simple .simple-tab-label { font-size: 1rem !important; font-weight: 800; }
